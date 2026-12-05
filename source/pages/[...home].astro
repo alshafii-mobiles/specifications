@@ -1,0 +1,17 @@
+---
+import Layout from "@app/components/layouts/base.astro";
+import { KEYS as LK, DEFAULT as LD } from "@app/locales";
+
+export const getStaticPaths = () =>
+  LK.map((L) => ({
+    params: { home: L == LD ? "/" : L },
+    props: { lang: L },
+  }));
+
+const { lang } = Astro.props;
+const title = "Specifications - Alshafii Mobiles";
+---
+
+<Layout {title} {lang}>
+  <h1>Alshafii Mobiles Specifications</h1>
+</Layout>

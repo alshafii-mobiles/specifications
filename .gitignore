@@ -1,0 +1,12 @@
+# build output
+dist/
+# astro types
+.astro/
+# dependencies
+node_modules/
+# environment logs & variables
+*.log*
+*.env*
+#database
+*.sqlite
+database/
