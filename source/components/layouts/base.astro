@@ -1,0 +1,56 @@
+---
+import { DEFAULT, RTLS } from "@app/locales";
+import type {
+  ELEMENT,
+  ATTRS_META,
+  ATTRS_LINKS,
+  ATTRS_SCRIPTS,
+} from "@app/types/astro";
+import "@app/styles/global.css";
+
+type Props = {
+  lang?: string;
+  title?: string;
+  meta?: ATTRS_META[];
+  links?: ATTRS_LINKS[];
+  scripts?: ATTRS_SCRIPTS[];
+};
+
+const { lang = DEFAULT, title, meta, links, scripts } = Astro.props;
+const dir = RTLS.has(lang.split("-")[0]) ? "rtl" : undefined;
+---
+
+<html {lang} {dir}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    {(() => {
+      const e: ELEMENT[] = [];
+
+      if (meta?.length) for (const atrs of meta) e.push(<meta {...atrs} />);
+
+      if (links?.length)
+        for (const atrs of links) if (atrs.href) e.push(<link {...atrs} />);
+
+      if (scripts?.length)
+        for (const atrs of scripts) if (atrs.src) e.push(<script {...atrs} />);
+
+      return e;
+    })()}
+
+    {title && <title>{title}</title>}
+    <slot name="head" />
+  </head>
+  <body>
+    <slot name="leftside" />
+    <main>
+      <slot name="header" />
+      <main>
+        <slot />
+      </main>
+      <slot name="footer" />
+    </main>
+    <slot name="rightside" />
+  </body>
+</html>
