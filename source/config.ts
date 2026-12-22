@@ -21,6 +21,7 @@ export default defineConfig({
   publicDir: "source/assets",
   devToolbar: { enabled: false },
   integrations: [mdx(), compress()],
+  prerenderConflictBehavior: "warn",
   site: process.env.PUBLIC_SITE_URL,
   base: process.env.PUBLIC_SITE_BASE,
   legacy: { collectionsBackwardsCompat: true },
