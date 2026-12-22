@@ -2,6 +2,12 @@ import { defineConfig } from "astro/config";
 import compress from "@playform/compress";
 import mdx from "@astrojs/mdx";
 
+const SITE_URL = import.meta.env.PUBLIC_SITE_URL;
+const SITE_BASE = import.meta.env.PUBLIC_SITE_BASE;
+
+if (!SITE_URL) throw new Error("SITE_URL is not set");
+if (!SITE_BASE) throw new Error("SITE_BASE is not set");
+
 const build = {
   assetsInlineLimit: 0,
   rollupOptions: {
@@ -18,8 +24,8 @@ export default defineConfig({
   trailingSlash: "always",
   publicDir: "source/assets",
   devToolbar: { enabled: false },
-  site: import.meta.env.PUBLIC_SITE_URL,
-  base: import.meta.env.PUBLIC_SITE_BASE,
+  site: SITE_URL,
+  base: SITE_BASE,
   integrations: [mdx(), compress()],
   legacy: { collectionsBackwardsCompat: true },
   build: { assets: "_", inlineStylesheets: "never" },
