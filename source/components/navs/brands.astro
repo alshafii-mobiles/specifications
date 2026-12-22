@@ -1,0 +1,35 @@
+<nav id="brands" aria-busy="true"></nav>
+
+<style>
+  nav {
+    display: flex;
+    flex-direction: column;
+  }
+</style>
+
+<script>
+  import { DEFAULT as dlang } from "@app/locales";
+  import getBrands from "@app/modules/api/brands";
+
+  const nav = document.querySelector<HTMLElement>("#brands");
+  const lang = document.documentElement.lang || dlang;
+
+  if (nav) {
+    try {
+      const res = await getBrands();
+
+      for (const { brand } of res) {
+        const link = document.createElement("a");
+        const { name, slug } = brand;
+        link.href = lang === dlang ? `/${slug}/` : `/${lang}/${slug}/`;
+        link.id = slug;
+
+        link.textContent = name;
+
+        nav.append(link);
+      }
+    } finally {
+      nav.setAttribute("aria-busy", "false");
+    }
+  }
+</script>
