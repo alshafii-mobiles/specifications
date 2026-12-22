@@ -19,9 +19,10 @@ jobs:
       - name: Install & build
         uses: withastro/action@v6
         env:
-          API_URL: ${{ vars.API_URL }}
-          SITE_URL: ${{ vars.SITE_URL }}
-          SITE_BASE: ${{ vars.SITE_BASE }}
+          PUBLIC_API_URL: ${{ vars.API_URL }}
+          PUBLIC_API_BASE: ${{ vars.API_BASE }}
+          PUBLIC_SITE_URL: ${{ vars.SITE_URL }}
+          PUBLIC_SITE_BASE: ${{ vars.SITE_BASE }}
         with:
           path: .
           package-manager: pnpm@latest
