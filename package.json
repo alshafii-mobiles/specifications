@@ -7,9 +7,9 @@
   },
   "scripts": {
     "astro": "astro --config source/config.ts",
-    "dev": "pnpm astro dev",
-    "build": "pnpm astro build",
-    "preview": "pnpm astro preview"
+    "dev": "astro --config source/config.ts dev",
+    "build": "astro --config source/config.ts build",
+    "preview": "astro --config source/config.ts preview"
   },
   "dependencies": {
     "@astrojs/mdx": "6.0.3",
