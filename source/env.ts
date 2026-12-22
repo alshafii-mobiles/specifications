@@ -1,5 +1,7 @@
-import { loadEnv } from "vite";
+import "dotenv/config";
 
-const mode =
-  process.env.NODE_ENV === "production" ? "production" : "development";
-export const env = loadEnv(mode, process.cwd(), "");
+export const SITE_URL = process.env.PUBLIC_SITE_URL;
+export const SITE_BASE = process.env.PUBLIC_SITE_BASE;
+
+export const API_URL = process.env.PUBLIC_API_URL;
+export const API_BASE = process.env.PUBLIC_API_BASE;

@@ -1,10 +1,7 @@
 import { defineConfig } from "astro/config";
 import compress from "@playform/compress";
 import mdx from "@astrojs/mdx";
-import { env } from "./env";
-
-const SITE_URL = env.PUBLIC_SITE_URL;
-const SITE_BASE = env.PUBLIC_SITE_BASE;
+import { SITE_BASE, SITE_URL } from "./env";
 
 if (!SITE_URL) throw new Error("PUBLIC_SITE_URL is not set");
 if (!SITE_BASE) throw new Error("PUBLIC_SITE_BASE is not set");
