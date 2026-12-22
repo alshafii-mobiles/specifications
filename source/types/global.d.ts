@@ -1,9 +1,8 @@
 interface ImportMetaEnv {
-  readonly API_URL?: string;
-  readonly API_BASE?: string;
-
-  readonly SITE_URL?: string;
-  readonly SITE_BASE?: string;
+  readonly PUBLIC_API_URL?: string;
+  readonly PUBLIC_API_BASE?: string;
+  readonly PUBLIC_SITE_URL?: string;
+  readonly PUBLIC_SITE_BASE?: string;
 }
 
 interface ImportMeta {
