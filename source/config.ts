@@ -1,10 +1,7 @@
 import { defineConfig } from "astro/config";
+import { SITE_BASE, SITE_URL } from "./env";
 import compress from "@playform/compress";
 import mdx from "@astrojs/mdx";
-import { SITE_BASE, SITE_URL } from "./env";
-
-if (!SITE_URL) throw new Error("PUBLIC_SITE_URL is not set");
-if (!SITE_BASE) throw new Error("PUBLIC_SITE_BASE is not set");
 
 const build = {
   assetsInlineLimit: 0,
