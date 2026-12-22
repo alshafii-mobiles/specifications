@@ -1,0 +1,42 @@
+---
+import { DEFAULT as defaultLang, KEYS as langs } from "@app/locales";
+import Layout from "@app/components/layouts/base.astro";
+import getBrands from "@app/modules/api/brands";
+import getPages from "@app/modules/api/pages";
+import type { GetStaticPaths } from "astro";
+
+export const getStaticPaths = (async () => {
+  const entries = [];
+  const brands = await getBrands();
+
+  for (const lang of langs) {
+    for (const { brand, pages } of brands) {
+      for (const [type, count] of Object.entries(pages)) {
+        for (let i = 1; i <= count; i++) {
+          const page = await getPages(brand.slug, type, count);
+          for (const model of page.models) {
+            const path =
+              lang != defaultLang
+                ? `${lang}/${brand.slug}/${model.slug}`
+                : `${brand.slug}/${model.slug}`;
+
+            entries.push({
+              params: { model: path },
+              props: { lang, brand, model },
+            });
+          }
+        }
+      }
+    }
+  }
+
+  return entries;
+}) satisfies GetStaticPaths;
+
+const { lang, brand, model } = Astro.props;
+const title = `${brand.name} ${model.name} - Alshafii Mobiles Specifications`;
+---
+
+<Layout {title} {lang}>
+  <h1>{title}</h1>
+</Layout>
