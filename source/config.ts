@@ -1,6 +1,6 @@
 import { defineConfig } from "astro/config";
-import { SITE_BASE, SITE_URL } from "./env";
 import compress from "@playform/compress";
+import { schema } from "./env";
 import mdx from "@astrojs/mdx";
 
 const build = {
@@ -15,13 +15,14 @@ const build = {
 };
 
 export default defineConfig({
-  site: SITE_URL,
-  base: SITE_BASE,
+  env: { schema },
   srcDir: "source",
   trailingSlash: "always",
   publicDir: "source/assets",
   devToolbar: { enabled: false },
   integrations: [mdx(), compress()],
+  site: process.env.PUBLIC_SITE_URL,
+  base: process.env.PUBLIC_SITE_BASE,
   legacy: { collectionsBackwardsCompat: true },
   build: { assets: "_", inlineStylesheets: "never" },
   vite: { build, environments: { client: { build } } },
