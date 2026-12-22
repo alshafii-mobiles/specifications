@@ -1,5 +1,7 @@
-export const API_URL = import.meta.env.PUBLIC_API_URL;
-export const API_BASE = import.meta.env.PUBLIC_API_BASE;
+import { env } from "@app/env";
+
+export const API_URL = env.PUBLIC_API_URL;
+export const API_BASE = env.PUBLIC_API_BASE;
 
 if (!API_URL) throw new Error("API_URL is not set");
 if (!API_BASE) throw new Error("API_BASE is not set");
