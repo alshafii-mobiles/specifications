@@ -1,7 +1,8 @@
 export const API_URL = import.meta.env.PUBLIC_API_URL;
-export const API_BASE = import.meta.env.PUBLIC_API_BASE ?? "v1";
+export const API_BASE = import.meta.env.PUBLIC_API_BASE;
 
 if (!API_URL) throw new Error("API_URL is not set");
+if (!API_BASE) throw new Error("API_BASE is not set");
 
 export const API_ROOT = new URL(
   `${API_BASE.replace(/^\/+|\/+$/g, "")}/`,
