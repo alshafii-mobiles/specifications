@@ -1,5 +1,6 @@
 ---
 import Layout from "@app/components/layouts/base.astro";
+import Brands from "@app/components/navs/brands.astro";
 import { KEYS as LK, DEFAULT as LD } from "@app/locales";
 
 export const getStaticPaths = () =>
@@ -14,4 +15,13 @@ const title = "Specifications - Alshafii Mobiles";
 
 <Layout {title} {lang}>
   <h1>Alshafii Mobiles Specifications</h1>
+
+  <Brands />
 </Layout>
+
+<style>
+  nav {
+    display: flex;
+    flex-direction: column;
+  }
+</style>
