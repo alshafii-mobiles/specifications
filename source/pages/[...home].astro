@@ -1,27 +1,20 @@
 ---
 import Layout from "@app/components/layouts/base.astro";
 import Brands from "@app/components/navs/brands.astro";
-import { KEYS as LK, DEFAULT as LD } from "@app/locales";
+import { KEYS as LK, DEFAULT as DL } from "@app/locales";
+import type { GetStaticPaths } from "astro";
 
-export const getStaticPaths = () =>
-  LK.map((L) => ({
-    params: { home: L == LD ? "/" : L },
-    props: { lang: L },
-  }));
+export const getStaticPaths = (() =>
+  LK.map((lang) => ({
+    params: { home: lang == DL ? "/" : lang },
+    props: { lang },
+  }))) satisfies GetStaticPaths;
 
 const { lang } = Astro.props;
-const title = "Specifications - Alshafii Mobiles";
+const title = "Alshafii Mobiles Specifications";
 ---
 
 <Layout {title} {lang}>
-  <h1>Alshafii Mobiles Specifications</h1>
-
+  <h1>{title}</h1>
   <Brands />
 </Layout>
-
-<style>
-  nav {
-    display: flex;
-    flex-direction: column;
-  }
-</style>
