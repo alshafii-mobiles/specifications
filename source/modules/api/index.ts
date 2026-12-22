@@ -1,8 +1,8 @@
-import { API_BASE, API_URL } from "@app/env";
+import { PUBLIC_API_BASE, PUBLIC_API_URL } from "astro:env/client";
 
 export const API_ROOT = new URL(
-  `${API_BASE!.replace(/^\/+|\/+$/g, "")}/`,
-  API_URL!.endsWith("/") ? API_URL : `${API_URL}/`,
+  `${PUBLIC_API_BASE!.replace(/^\/+|\/+$/g, "")}/`,
+  PUBLIC_API_URL!.endsWith("/") ? PUBLIC_API_URL : `${PUBLIC_API_URL}/`,
 );
 
 export async function Json<T>(path: string, options?: RequestInit): Promise<T> {
