@@ -5,8 +5,8 @@ import mdx from "@astrojs/mdx";
 const SITE_URL = import.meta.env.PUBLIC_SITE_URL;
 const SITE_BASE = import.meta.env.PUBLIC_SITE_BASE;
 
-if (!SITE_URL) throw new Error("SITE_URL is not set");
-if (!SITE_BASE) throw new Error("SITE_BASE is not set");
+if (!SITE_URL) throw new Error("PUBLIC_SITE_URL is not set");
+if (!SITE_BASE) throw new Error("PUBLIC_SITE_BASE is not set");
 
 const build = {
   assetsInlineLimit: 0,
