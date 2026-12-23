@@ -1,5 +1,5 @@
 ---
-import { DEFAULT as defaultLang, KEYS as langs } from "@app/locales";
+import { KEYS as langs, route } from "@app/locales";
 import Layout from "@app/components/layouts/base.astro";
 import getBrands from "@app/modules/api/brands";
 import type { GetStaticPaths } from "astro";
@@ -7,16 +7,12 @@ import type { GetStaticPaths } from "astro";
 export const getStaticPaths = (async () => {
   const entries = [];
   const brands = await getBrands();
-
-  for (const lang of langs)
-    for (const { brand, models, pages } of brands) {
-      const path = lang != defaultLang ? `${lang}/${brand.slug}` : brand.slug;
+  for (const { brand, models, pages } of brands)
+    for (const lang of langs)
       entries.push({
         props: { brand, lang, models, pages },
-        params: { brand: path },
+        params: { brand: route(lang, brand.slug) },
       });
-    }
-
   return entries;
 }) satisfies GetStaticPaths;
 

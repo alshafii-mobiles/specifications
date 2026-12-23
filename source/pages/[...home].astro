@@ -1,12 +1,12 @@
 ---
 import Layout from "@app/components/layouts/base.astro";
 import Brands from "@app/components/navs/brands.astro";
-import { KEYS as LK, DEFAULT as DL } from "@app/locales";
+import { KEYS as langs, route } from "@app/locales";
 import type { GetStaticPaths } from "astro";
 
 export const getStaticPaths = (() =>
-  LK.map((lang) => ({
-    params: { home: lang == DL ? "/" : lang },
+  langs.map((lang) => ({
+    params: { home: route(lang, "/") },
     props: { lang },
   }))) satisfies GetStaticPaths;
 
