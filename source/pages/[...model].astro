@@ -1,5 +1,5 @@
 ---
-import { DEFAULT as defaultLang, KEYS as langs } from "@app/locales";
+import { KEYS as langs, route } from "@app/locales";
 import Layout from "@app/components/layouts/base.astro";
 import getBrands from "@app/modules/api/brands";
 import getPages from "@app/modules/api/pages";
@@ -8,20 +8,14 @@ import type { GetStaticPaths } from "astro";
 export const getStaticPaths = (async () => {
   const entries = [];
   const brands = await getBrands();
-
-  for (const lang of langs) {
-    for (const { brand, pages } of brands) {
-      for (const [type, count] of Object.entries(pages)) {
-        for (let i = 1; i <= count; i++) {
-          const page = await getPages(brand.slug, type, count);
-          for (const model of page.models) {
-            const path =
-              lang != defaultLang
-                ? `${lang}/${brand.slug}/${model.slug}`
-                : `${brand.slug}/${model.slug}`;
-
+  for (const { brand, pages } of brands) {
+    for (const [type, count] of Object.entries(pages)) {
+      for (let i = 1; i <= count; i++) {
+        const page = await getPages(brand.slug, type, i);
+        for (const model of page.models) {
+          for (const lang of langs) {
             entries.push({
-              params: { model: path },
+              params: { model: route(`${brand.slug}/${model.slug}`) },
               props: { lang, brand, model },
             });
           }
@@ -29,7 +23,6 @@ export const getStaticPaths = (async () => {
       }
     }
   }
-
   return entries;
 }) satisfies GetStaticPaths;
 
