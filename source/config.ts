@@ -3,6 +3,8 @@ import compress from "@playform/compress";
 import { schema } from "./env";
 import mdx from "@astrojs/mdx";
 
+import tailwindcss from "@tailwindcss/vite";
+
 const build = {
   assetsInlineLimit: 0,
   rollupOptions: {
@@ -26,5 +28,9 @@ export default defineConfig({
   base: process.env.PUBLIC_SITE_BASE,
   legacy: { collectionsBackwardsCompat: true },
   build: { assets: "_", inlineStylesheets: "never" },
-  vite: { build, environments: { client: { build } } },
+  vite: {
+    build,
+    plugins: [tailwindcss()],
+    environments: { client: { build } },
+  },
 });
