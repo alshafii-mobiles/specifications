@@ -1,9 +1,8 @@
+import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import compress from "@playform/compress";
 import { schema } from "./env";
 import mdx from "@astrojs/mdx";
-
-import tailwindcss from "@tailwindcss/vite";
 
 const build = {
   assetsInlineLimit: 0,
